@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import PageHeader from '../components/PageHeader.jsx'
 import Icon from '../components/Icon.jsx'
 import { useAuth } from '../services/auth.jsx'
+import { useUserData } from '../services/userData.jsx'
 
 export default function Settings() {
   const { user, signOut } = useAuth()
+  const { data } = useUserData()
   const [installEvent, setInstallEvent] = useState(null)
 
   // 크롬/엣지/안드로이드에서는 버튼 한 번으로 설치 창을 띄울 수 있어요
@@ -25,7 +27,7 @@ export default function Settings() {
 
   return (
     <div className="page">
-      <PageHeader eyebrow="설정" title="내 정보" />
+      <PageHeader emoji="⚙️" eyebrow="설정" title="내 정보" />
 
       <section className="card profile">
         {user?.photoURL ? (
@@ -38,6 +40,30 @@ export default function Settings() {
           <p className="muted small">
             {user?.isDemo ? '체험 모드 · 기록이 이 기기에만 저장돼요' : `${user?.email} · 모든 기기에서 같은 기록이 보여요`}
           </p>
+        </div>
+      </section>
+
+      <section className="card">
+        <div className="card-head">
+          <h2 className="card-title">숏폼 단속 설정</h2>
+          <span className="soon-dot">곧</span>
+        </div>
+        <p className="muted small">크롬 확장 프로그램이 생기면 여기서 정한 대로 릴스·쇼츠를 막아 줘요.</p>
+        <div className="setting-row">
+          <span>단속 강도</span>
+          <div className="chips">
+            {[['soft', '살살'], ['normal', '보통'], ['hard', '엄격']].map(([v, label]) => (
+              <button key={v} className={`chip ${data.settings.blockLevel === v ? 'active' : ''}`} disabled>{label}</button>
+            ))}
+          </div>
+        </div>
+        <div className="setting-row">
+          <span>차단 대상</span>
+          <div className="chips">
+            {[['instagram_reels', '인스타 릴스'], ['youtube_shorts', '유튜브 쇼츠'], ['tiktok', '틱톡']].map(([v, label]) => (
+              <button key={v} className={`chip ${data.settings.targets.includes(v) ? 'active' : ''}`} disabled>{label}</button>
+            ))}
+          </div>
         </div>
       </section>
 

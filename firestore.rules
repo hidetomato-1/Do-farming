@@ -2,7 +2,8 @@ rules_version = '2';
 
 // 도파밍 보안 규칙
 // - 내 데이터는 나만 읽고 쓸 수 있어요.
-// - 코인은 줄어들 수 없고, 한 번에 50개보다 많이 늘어날 수 없어요 (간단한 조작 방지).
+// - 모은 코인(totalEarned)은 줄어들 수 없고, 한 번에 50개보다 많이 늘어날 수 없어요.
+// - 지갑 코인(coins)은 모은 만큼만 늘어날 수 있고(상점에서 쓰면 줄어듦), 0보다 작아질 수 없어요.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner(uid) {
@@ -11,14 +12,20 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow read: if isOwner(uid);
-      allow create: if isOwner(uid) && request.resource.data.coins == 0;
+      allow create: if isOwner(uid)
+        && request.resource.data.coins == 0
+        && request.resource.data.totalEarned == 0;
       allow update: if isOwner(uid)
+        && request.resource.data.totalEarned is int
         && request.resource.data.coins is int
-        && request.resource.data.coins >= resource.data.coins
-        && request.resource.data.coins <= resource.data.coins + 50;
+        && request.resource.data.totalEarned >= resource.data.totalEarned
+        && request.resource.data.totalEarned <= resource.data.totalEarned + 50
+        && request.resource.data.coins >= 0
+        && request.resource.data.coins - resource.data.coins
+             <= request.resource.data.totalEarned - resource.data.totalEarned;
       allow delete: if false;
 
-      // 기록들 (coinLog, 집중 기록, 오답 노트, 구매 기록 ...)
+      // 기록들 (coinLog, 목표, 집중 기록, 구매 기록 ...)
       match /{sub=**} {
         allow read, write: if isOwner(uid);
       }

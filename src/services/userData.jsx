@@ -59,7 +59,7 @@ export function UserDataProvider({ children }) {
       saveDemo((prev) => {
         const stats = { ...prev.stats }
         for (const [k, v] of Object.entries(statsChange)) stats[k] = (stats[k] || 0) + v
-        return { ...prev, coins: prev.coins + amount, stats }
+        return { ...prev, coins: prev.coins + amount, totalEarned: prev.totalEarned + amount, stats }
       })
       return
     }
