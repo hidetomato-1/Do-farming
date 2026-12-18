@@ -45,7 +45,8 @@ body {
   word-break: keep-all; /* 한글 단어가 중간에서 끊기지 않게 */
   overflow-wrap: anywhere;
 }
-/* 오른쪽 위 모서리에서 솜사탕처럼 번지는 빛 → 아래·왼쪽으로 갈수록 자두빛 바탕과 섞여요 */
+/* 화면 위쪽에서 솜사탕처럼 번지는 빛 → 아래로 갈수록 자두빛 바탕과 섞여요.
+   너무 하얗지 않게, 진한 분홍(#e45a9c)을 위에서부터 같이 섞었어요. */
 body::before {
   content: '';
   position: fixed;
@@ -53,11 +54,12 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 100% 0%, rgba(255, 236, 244, 0.55) 0%, rgba(255, 196, 224, 0.42) 12%, transparent 38%),
-    radial-gradient(ellipse 70% 60% at 82% -6%, rgba(205, 182, 255, 0.42), transparent 62%),
-    radial-gradient(ellipse 60% 55% at 104% 26%, rgba(255, 211, 196, 0.30), transparent 60%),
-    radial-gradient(ellipse 110% 90% at 100% 0%, rgba(255, 163, 206, 0.38) 0%, rgba(214, 120, 190, 0.22) 35%, rgba(90, 40, 80, 0.18) 60%, transparent 85%),
-    linear-gradient(200deg, #2a1627 0%, var(--bg) 55%, #140b13 100%);
+    radial-gradient(ellipse 55% 32% at 50% -6%, rgba(255, 178, 214, 0.42), transparent 70%),
+    radial-gradient(ellipse 85% 50% at 50% -10%, rgba(228, 90, 156, 0.55) 0%, rgba(196, 70, 140, 0.30) 40%, transparent 75%),
+    radial-gradient(ellipse 45% 40% at 18% -4%, rgba(205, 182, 255, 0.22), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 82% -4%, rgba(255, 150, 190, 0.26), transparent 70%),
+    radial-gradient(ellipse 130% 75% at 50% -15%, rgba(150, 50, 110, 0.35) 0%, rgba(90, 35, 75, 0.20) 50%, transparent 85%),
+    linear-gradient(180deg, #2a1424 0%, var(--bg) 50%, #140b13 100%);
 }
 body::after {
   content: '';
@@ -389,17 +391,19 @@ h1, h2, h3, p { margin: 0; }
 .login-glow::before {
   width: min(720px, 120vw);
   height: min(720px, 120vw);
-  top: -32%;
-  right: -28%;
-  background: radial-gradient(circle at 60% 40%, rgba(255, 240, 247, 0.85), rgba(255, 180, 218, 0.6) 30%, rgba(214, 120, 190, 0.25) 60%, transparent 72%);
+  top: -38%;
+  left: 50%;
+  margin-left: calc(min(720px, 120vw) / -2);
+  background: radial-gradient(circle at 50% 55%, rgba(255, 190, 222, 0.7), rgba(228, 90, 156, 0.55) 32%, rgba(170, 60, 125, 0.25) 58%, transparent 72%);
   animation: float 9s ease-in-out infinite;
 }
 .login-glow::after {
   width: min(520px, 90vw);
   height: min(520px, 90vw);
-  top: -10%;
-  right: 12%;
-  background: radial-gradient(circle, rgba(205, 182, 255, 0.55), rgba(255, 211, 196, 0.18) 50%, transparent 70%);
+  top: -22%;
+  left: 50%;
+  margin-left: calc(min(520px, 90vw) / -2 + 90px);
+  background: radial-gradient(circle, rgba(205, 182, 255, 0.35), rgba(255, 150, 190, 0.18) 50%, transparent 70%);
   animation: float 11s ease-in-out infinite reverse;
 }
 @keyframes float { 50% { transform: translate(-18px, 14px) scale(1.04); } }
@@ -713,3 +717,4 @@ img.avatar { object-fit: cover; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+.login-top .logo-text small, .topbar .logo-text small { color: rgba(255, 235, 245, 0.75); }
