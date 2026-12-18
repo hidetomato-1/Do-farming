@@ -20,8 +20,8 @@ export default function Focus() {
           <svg viewBox="0 0 200 200">
             <defs>
               <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#8e2de2" />
-                <stop offset="1" stopColor="#ffb6d9" />
+                <stop offset="0" stopColor="#d678be" />
+                <stop offset="1" stopColor="#ffc9e3" />
               </linearGradient>
             </defs>
             <circle cx="100" cy="100" r="86" className="ring-bg" />

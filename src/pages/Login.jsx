@@ -3,7 +3,8 @@ import Logo from '../components/Logo.jsx'
 import Badge from '../components/Badge.jsx'
 
 export default function Login() {
-  const { signIn } = useAuth()
+  const { signIn, error, isDemoMode } = useAuth()
+  const inApp = detectInAppBrowser()
 
   return (
     <div className="login">
@@ -25,14 +26,39 @@ export default function Login() {
           <li><small>04</small>코인만큼 내 길에 식물이 자라요</li>
         </ul>
 
-        <button className="btn btn-primary btn-lg btn-block" onClick={signIn}>
-          <GoogleMark />
-          Google로 시작하기
-        </button>
-        <p className="fine">지금은 체험 모드예요. 진짜 Google 로그인은 2단계에서 연결돼요.</p>
+        {inApp && !isDemoMode ? (
+          <div className="notice">
+            <strong>{inApp} 안에서는 Google 로그인이 안 돼요</strong>
+            <p>오른쪽 위(또는 아래) 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 Chrome이나 Safari로 열어 주세요.</p>
+            {inApp === '카카오톡' && (
+              <a className="btn btn-primary btn-block" href={`kakaotalk://web/openExternal?url=${encodeURIComponent(location.href)}`}>
+                기본 브라우저로 열기
+              </a>
+            )}
+          </div>
+        ) : (
+          <button className="btn btn-primary btn-lg btn-block" onClick={signIn}>
+            <GoogleMark />
+            Google로 시작하기
+          </button>
+        )}
+        {error && <p className="error-text" role="alert">{error}</p>}
+        {isDemoMode && <p className="fine">지금은 체험 모드예요. Firebase를 연결하면 진짜 Google 로그인이 켜져요.</p>}
       </div>
     </div>
   )
+}
+
+// 카카오톡·인스타그램 같은 앱 안의 브라우저에서는 Google이 로그인을 막아요
+function detectInAppBrowser() {
+  const ua = navigator.userAgent || ''
+  if (/KAKAOTALK/i.test(ua)) return '카카오톡'
+  if (/Instagram/i.test(ua)) return '인스타그램'
+  if (/FBAN|FBAV/i.test(ua)) return '페이스북'
+  if (/NAVER\(inapp/i.test(ua)) return '네이버 앱'
+  if (/Line\//i.test(ua)) return '라인'
+  if (/everytimeApp/i.test(ua)) return '에브리타임'
+  return null
 }
 
 function GoogleMark() {

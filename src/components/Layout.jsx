@@ -2,7 +2,7 @@ import { NavLink, Outlet, Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
 import CoinBadge from './Coin.jsx'
 import Logo from './Logo.jsx'
-import { DEMO_STATS } from '../lib/demo.js'
+import { useUserData } from '../services/userData.jsx'
 
 const NAV = [
   { to: '/', label: '홈', icon: 'home', end: true },
@@ -13,7 +13,8 @@ const NAV = [
 ]
 
 export default function Layout() {
-  const coins = DEMO_STATS.coins // 2단계부터 Firebase의 진짜 코인으로 바뀌어요
+  const { data } = useUserData()
+  const coins = data.coins
 
   return (
     <div className="app-shell">

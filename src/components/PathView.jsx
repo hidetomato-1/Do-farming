@@ -47,7 +47,7 @@ function Plant({ x, y, scale, kind, bloom }) {
         kind === 'tree' ? (
           <circle cx="0" cy="-15" r="6" fill="url(#bloomGrad)" opacity=".95" />
         ) : kind === 'lavender' ? (
-          <g fill="#c58cff">
+          <g fill="#e6a8e0">
             <circle cx="0" cy="-13" r="1.6" /><circle cx="0" cy="-16" r="1.5" /><circle cx="0" cy="-19" r="1.3" />
           </g>
         ) : (
@@ -70,13 +70,13 @@ export default function PathView({ coinsInPath = 0, level = 1, plantKind = 'spro
     <svg className="path-view" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`식물 ${grown}개가 자란 길, 레벨 ${level}`}>
       <defs>
         <linearGradient id="roadGrad" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#8e2de2" />
-          <stop offset=".55" stopColor="#c13fd0" />
-          <stop offset="1" stopColor="#ffb6d9" />
+          <stop offset="0" stopColor="#d678be" />
+          <stop offset=".55" stopColor="#ffa3ce" />
+          <stop offset="1" stopColor="#ffc9e3" />
         </linearGradient>
         <radialGradient id="bloomGrad">
           <stop offset="0" stopColor="#ffd1ea" />
-          <stop offset="1" stopColor="#b44be0" />
+          <stop offset="1" stopColor="#e889c4" />
         </radialGradient>
         <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="4" result="b" />
@@ -119,7 +119,7 @@ export default function PathView({ coinsInPath = 0, level = 1, plantKind = 'spro
       })}
 
       {/* 출발점 */}
-      <circle cx={roadX(0)} cy={roadY(0)} r="4" fill="#ffb6d9" filter="url(#glow)" />
+      <circle cx={roadX(0)} cy={roadY(0)} r="4" fill="#ffc9e3" filter="url(#glow)" />
     </svg>
   )
 }

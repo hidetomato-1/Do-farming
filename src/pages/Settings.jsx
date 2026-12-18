@@ -28,10 +28,16 @@ export default function Settings() {
       <PageHeader eyebrow="설정" title="내 정보" />
 
       <section className="card profile">
-        <div className="avatar">{user?.name?.[0] ?? '?'}</div>
+        {user?.photoURL ? (
+          <img className="avatar" src={user.photoURL} alt="" referrerPolicy="no-referrer" />
+        ) : (
+          <div className="avatar">{user?.name?.[0] ?? '?'}</div>
+        )}
         <div>
           <strong>{user?.name}</strong>
-          <p className="muted small">{user?.isDemo ? '체험 모드 · 기록이 저장되지 않아요' : 'Google 계정으로 로그인됨'}</p>
+          <p className="muted small">
+            {user?.isDemo ? '체험 모드 · 기록이 이 기기에만 저장돼요' : `${user?.email} · 모든 기기에서 같은 기록이 보여요`}
+          </p>
         </div>
       </section>
 

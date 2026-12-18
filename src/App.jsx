@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './services/auth.jsx'
 import Layout from './components/Layout.jsx'
+import Logo from './components/Logo.jsx'
 import Login from './pages/Login.jsx'
 import Home from './pages/Home.jsx'
 import Focus from './pages/Focus.jsx'
@@ -11,7 +12,15 @@ import Records from './pages/Records.jsx'
 import Settings from './pages/Settings.jsx'
 
 export default function App() {
-  const { user } = useAuth()
+  const { user, loading } = useAuth()
+
+  if (loading) {
+    return (
+      <div className="splash">
+        <Logo size={56} />
+      </div>
+    )
+  }
 
   if (!user) {
     return (

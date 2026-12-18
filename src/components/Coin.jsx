@@ -9,12 +9,12 @@ export function CoinIcon({ size = 18 }) {
       <defs>
         <linearGradient id={`coin${id}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ffd1ea" />
-          <stop offset="1" stopColor="#c13fd0" />
+          <stop offset="1" stopColor="#ffa3ce" />
         </linearGradient>
       </defs>
       <circle cx="12" cy="12" r="10" fill={`url(#coin${id})`} />
-      <circle cx="12" cy="12" r="7" fill="none" stroke="#2a0f33" strokeOpacity=".35" strokeWidth="1.4" />
-      <path d="M8.5 15.5V9l3.5 3.5L15.5 9v6.5" fill="none" stroke="#2a0f33" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="7" fill="none" stroke="#33101f" strokeOpacity=".35" strokeWidth="1.4" />
+      <path d="M8.5 15.5V9l3.5 3.5L15.5 9v6.5" fill="none" stroke="#33101f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

@@ -4,13 +4,14 @@ import Icon from '../components/Icon.jsx'
 import Badge from '../components/Badge.jsx'
 import { CoinIcon } from '../components/Coin.jsx'
 import { getProgress, GROWTH } from '../lib/rules.js'
-import { DEMO_STATS } from '../lib/demo.js'
 import { useAuth } from '../services/auth.jsx'
+import { useUserData } from '../services/userData.jsx'
 
 export default function Home() {
   const { user } = useAuth()
-  const stats = DEMO_STATS
-  const p = getProgress(stats.coins)
+  const { data } = useUserData()
+  const stats = data.stats
+  const p = getProgress(data.coins)
 
   return (
     <div className="home">
@@ -76,7 +77,9 @@ export default function Home() {
               <Stat label="참은 구매" value={stats.impulseSkipped} unit="번" />
               <Stat label="아낀 돈" value={stats.savedMoney.toLocaleString()} unit="원" />
             </div>
-            <p className="fine">지금 보이는 숫자는 예시예요. 2단계부터 내 진짜 기록이 보여요.</p>
+            {data.coins === 0 && (
+              <p className="fine">아직 첫걸음 전이에요. "지금부터 공부"로 첫 코인을 모아 보세요! 🌱</p>
+            )}
           </section>
         </div>
       </div>

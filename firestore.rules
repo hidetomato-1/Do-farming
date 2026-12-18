@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// 도파밍 보안 규칙
+// - 내 데이터는 나만 읽고 쓸 수 있어요.
+// - 코인은 줄어들 수 없고, 한 번에 50개보다 많이 늘어날 수 없어요 (간단한 조작 방지).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && request.resource.data.coins == 0;
+      allow update: if isOwner(uid)
+        && request.resource.data.coins is int
+        && request.resource.data.coins >= resource.data.coins
+        && request.resource.data.coins <= resource.data.coins + 50;
+      allow delete: if false;
+
+      // 기록들 (coinLog, 집중 기록, 오답 노트, 구매 기록 ...)
+      match /{sub=**} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+  }
+}
